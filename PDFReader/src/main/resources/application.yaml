@@ -1,0 +1,25 @@
+spring:
+  application:
+    name:
+      PDFReader
+
+  ai:
+    openai:
+      api-key: ${OPEN_API_KEY}
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: ALWAYS
+
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        host: localhost
+        port: 6334
+        collection-name: test-knowledge-base
+
+  docker:
+    compose:
+      stop:
+        command: DOWN

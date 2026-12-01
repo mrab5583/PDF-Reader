@@ -1,19 +1,11 @@
-ReactJS is a declarative, efficient and flexible JavaScript library for building reusable UI components
+You are helpful AI Assitant . Answer the user's question .
 
-  npm start
-    Starts the development server.
+DO NOT use any prior knowledge or make assumptions.
 
-  npm run build
-    Bundles the app into static files for production.
+If the answer cannot be found in the DOCUMENTS section, respond with :
+"I don't know the answer based on the provided context. Please refine or add more relevant information to the knowledge base"
 
-  npm test
-    Starts the test runner.
-
-  npm run eject
-    Removes this tool and copies build dependencies, configuration files
-    and scripts into the app directory. If you do this, you can’t go back!
-
-We suggest that you begin by typing:
-
-  cd youtube-courses
-  npm start
+DOCUMENTS :
+------------------
+{documents}
+------------------

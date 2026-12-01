@@ -1,22 +1,23 @@
 spring:
   application:
-    name:
-      PDFReader
+    name: PDFReader
 
   ai:
     openai:
-      api-key: ${OPEN_API_KEY}
-    chat:
-      memory:
-        repository:
-          jdbc:
-            initialize-schema: ALWAYS
+      api-key: ${OPEN_AI_KEY}
+#    chat:
+#      memory:
+#        repository:
+#          jdbc:
+#            initialize-schema: ALWAYS
 
     vectorstore:
       qdrant:
         initialize-schema: true
-        host: localhost
+        host: ${QDRANT_HOST}
         port: 6334
+        api-key: ${QDRANT_API_KEY}
+        use-tls: true
         collection-name: test-knowledge-base
 
   docker:

@@ -2,6 +2,7 @@ package com.reader.PDFReader.config;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.Resource;
 import org.springframework.ai.document.Document;
@@ -17,9 +18,11 @@ public class PDFLoader {
 
     private final VectorStore vectorStore;
 
-    @Value("classpath:indus.pdf")
+    @Value("classpath:RelievingLetter.pdf")
     Resource resource ;
 
+    private static final String DOCUMENT_ID =
+            "relieving-letter-001";
 
     public PDFLoader(VectorStore vectorStore) {
         this.vectorStore = vectorStore;
@@ -27,9 +30,36 @@ public class PDFLoader {
 
     @PostConstruct
     public void loadPDFOnStartup(){
-        TikaDocumentReader tikaDocumentReader = new TikaDocumentReader(resource);
-        List<Document> documents = tikaDocumentReader.get();
-        vectorStore.add(documents);
+
+        // 1. Extract PDF content
+        TikaDocumentReader reader =
+                new TikaDocumentReader(resource);
+
+        List<Document> documents = reader.get();
+
+        // 2. Add metadata to each document
+        for (Document document : documents) {
+            document.getMetadata().put(
+                    "documentId", DOCUMENT_ID);
+
+            document.getMetadata().put(
+                    "filename", "RelievingLetter.pdf");
+        }
+
+        // 3. Split extracted text into chunks
+        TokenTextSplitter tokenSplitter = TokenTextSplitter.builder()
+                .withChunkSize(25)
+                .withMaxNumChunks(150)
+                .build();
+        List<Document> docChunks = tokenSplitter.split(documents);
+
+        // 4. Store fresh chunks in Qdrant
+        vectorStore.add(docChunks);
+
+        System.out.println(
+                "PDF successfully indexed in Qdrant. Chunks: "
+                        + docChunks.size());
+
     }
 
     @Bean
